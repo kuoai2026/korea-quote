@@ -469,7 +469,7 @@ function itemHtml(it, showCat){
   const f = flagOf(it);
   const meta = [it.date, it.by].filter(Boolean).join(' · ');
   return `<button type="button" class="item" data-id="${esc(it.id)}">
-    <span class="l"><b>${esc(it.name)}</b><small>${esc(meta)}</small>
+    <span class="l"><b>${esc(it.name)}</b>${it.krw ? `<small style="color:var(--faint)">₩${Number(it.krw).toLocaleString('en-US')} · 成本 ${nt(it.cost)}</small>` : ''}<small>${esc(meta)}</small>
       ${f.level === 'warn' || f.level === 'bad' ? `<span class="tag ${f.level}">${esc(f.text)}</span>` : ''}
       ${it._pend ? `<span class="tag pend">尚未上傳</span>` : ''}</span>
     <span class="r"><b>${nt(it.quote)}</b><small>毛利 ${nt((it.quote - it.cost) * it.qty)}</small></span>
